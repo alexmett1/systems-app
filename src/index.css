@@ -1,0 +1,105 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { background: #0A0A0F; color: #F0F0F8; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 2px; }
+
+input, textarea, button { font-family: inherit; }
+button { cursor: pointer; border: none; background: none; }
+a { text-decoration: none; color: inherit; }
+
+/* Layout */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar (desktop) */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 12px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  background: #12121A;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Bottom nav (mobile) */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 64px;
+  background: #12121A;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  z-index: 100;
+}
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .bottom-nav { display: flex; }
+  .main-content { padding-bottom: 64px; }
+}
+
+/* Glass card */
+.glass-card {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(0,212,255,0.20);
+  background: rgba(18,18,26,0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+[data-theme="light"] .glass-card {
+  background: rgba(255,255,255,0.85);
+  border-color: rgba(0,153,187,0.20);
+}
+
+/* Neon glow text utility */
+.neon {
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+}
+
+/* Hover transitions */
+.pressable {
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  cursor: pointer;
+}
+.pressable:hover { transform: scale(1.01); }
+.pressable:active { transform: scale(0.98); opacity: 0.85; }
+
+/* Input base */
+.input-base {
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-base:focus { border-color: #00D4FF !important; }
+
+[data-theme="light"] .input-base:focus { border-color: #0099BB !important; }
+
+/* Page fade-in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: fadeIn 0.2s ease forwards; }
